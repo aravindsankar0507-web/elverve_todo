@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Todo List</title>
+</head>
+<body>
+
+    <center>
+        <h1>Todo Application</h1>
+    </center>
+
+    <h2>{{ todo_list["name"] }} Todo List</h2>
+
+    <hr>
+
+    <h3>Add New Task</h3>
+
+    <form action="{{ url_for('add_task', list_id=todo_list['id']) }}" method="POST">
+
+        <label>Task Name:</label><br>
+        <input type="text" name="title" placeholder="Enter task name" required>
+
+        <br><br>
+
+        <label>Task Description:</label><br>
+        <textarea name="description" rows="4" cols="40"
+                  placeholder="Write what you want to do..."></textarea>
+
+        <br><br>
+
+        <button type="submit">Add Task</button>
+
+    </form>
+
+    <hr>
+
+    <h3>My Tasks</h3>
+
+    {% for task in tasks %}
+
+        <div>
+
+            <form action="{{ url_for('toggle_task', task_id=task['id']) }}"
+                  method="POST">
+
+                <input type="checkbox"
+                       onchange="this.form.submit()"
+                       {% if task["completed"] == 1 %}checked{% endif %}>
+
+                {% if task["completed"] == 1 %}
+                    <del>{{ task["title"] }}</del>
+                    (Completed)
+                {% else %}
+                    <strong>{{ task["title"] }}</strong>
+                    (Not Completed)
+                {% endif %}
+
+            </form>
+
+            <p>{{ task["description"] }}</p>
+
+            <form action="{{ url_for('delete_task', task_id=task['id']) }}"
+                  method="POST">
+
+                <button type="submit">Delete</button>
+
+            </form>
+
+        </div>
+
+        <hr>
+
+    {% else %}
+
+        <p>No tasks added yet.</p>
+
+    {% endfor %}
+
+    <br>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
