@@ -6,9 +6,8 @@ from pathlib import Path
 app = Flask(__name__)
 
 
-# ==================================
 # 1. DATABASE CONNECTION
-# ==================================
+
 
 DATABASE = Path(__file__).resolve().parent / "instance" / "todo.db"
 

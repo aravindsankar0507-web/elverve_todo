@@ -15,7 +15,7 @@
 
     <h3>Add New Task</h3>
 
-    <form action="{{ url_for('add_task', list_id=todo_list['id']) }}" method="POST">
+    <h2>{{ todo_list["name"] }} Todo List</h2>
 
         <label>Task Name:</label><br>
         <input type="text" name="title" placeholder="Enter task name" required>
