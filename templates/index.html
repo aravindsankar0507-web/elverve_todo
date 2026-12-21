@@ -1,18 +1,12 @@
-
 <!DOCTYPE html>
 <html>
 <head>
     <title>Aravind Todo</title>
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <style>
-
         * {
             box-sizing: border-box;
         }
-
-        /* Main page */
         body {
             font-family: Arial, sans-serif;
             background: #F5F3FF;
@@ -20,13 +14,11 @@
             margin: 0;
             padding: 30px 15px;
         }
-
         .container {
             max-width: 950px;
             margin: auto;
         }
 
-        /* Header */
         .header {
             background: white;
             color: black;
@@ -45,7 +37,6 @@
             color: #666;
         }
 
-        /* Navigation buttons */
         .navigation {
             display: flex;
             justify-content: flex-end;
@@ -69,7 +60,6 @@
             color: black;
         }
 
-        /* Common cards */
         .summary, .card, .create-box {
             background: white;
             padding: 22px;
@@ -78,7 +68,6 @@
             box-shadow: 0 4px 15px rgba(145, 4, 227, 0.05);
         }
 
-        /* Overall progress */
         .summary h2 {
             color: black;
         }
@@ -101,7 +90,6 @@
             border-radius: 20px;
         }
 
-        /* Input fields */
         input[type="text"], textarea {
             width: 100%;
             padding: 12px;
@@ -116,7 +104,7 @@
             border-color: black;
         }
 
-        /* Buttons */
+
         button {
             background: black;
             color: white;
@@ -141,7 +129,7 @@
             color: black;
         }
 
-        /* Todo List card */
+
         .card {
             border: 1px solid #E8E3F5;
         }
@@ -158,8 +146,6 @@
             color: black;
             margin: 0;
         }
-
-        /* Black status labels */
         .status {
             background: black;
             color: white;
@@ -167,8 +153,6 @@
             border-radius: 5px;
             font-size: 12px;
         }
-
-        /* Individual tasks */
         .task {
             background: #FAF9FF;
             border: 1px solid #EEEEEE;
@@ -200,7 +184,6 @@
             font-size: 14px;
         }
 
-        /* Edit and Delete area */
         .actions {
             display: flex;
             gap: 12px;
@@ -216,7 +199,6 @@
             font-weight: bold;
         }
 
-        /* Add task area */
         .add-section {
             background: #F5F3FF;
             padding: 16px;
@@ -240,7 +222,6 @@
             margin: 20px 0;
         }
 
-        /* Mobile layout */
         @media (max-width: 600px) {
 
             body {
@@ -267,10 +248,8 @@
 
 <div class="container">
 
-    <!-- Application header -->
     <div class="header">
 
-        <!-- Navigation buttons -->
         <div class="navigation">
 
             <a href="{{ url_for('home') }}">Home</a>
@@ -288,7 +267,6 @@
     </div>
 
 
-    <!-- Create a new Todo List -->
     <div class="create-box">
 
         <h2>Create New Todo List</h2>
@@ -309,7 +287,6 @@
     </div>
 
 
-    <!-- Calculate overall percentage -->
     {% if total_tasks > 0 %}
 
         {% set percentage = completed_tasks / total_tasks * 100 %}
@@ -321,7 +298,6 @@
     {% endif %}
 
 
-    <!-- Overall task progress -->
     <div class="summary">
 
         <h2>Overall Task Progress</h2>
@@ -351,17 +327,13 @@
 
     </div>
 
-
-    <!-- Todo Lists heading -->
     <h2>My Todo Lists</h2>
 
 
-    <!-- Display all Todo Lists -->
     {% for todo in lists %}
 
         <div class="card">
 
-            <!-- List name and actions -->
             <div class="list-heading">
 
                 <h2>{{ todo["name"] }}</h2>
@@ -370,7 +342,6 @@
 
                     <span class="status">ACTIVE LIST</span>
 
-                    <!-- Edit List -->
                     <details>
 
                         <summary>Edit List</summary>
@@ -394,9 +365,6 @@
                         </form>
 
                     </details>
-
-
-                    <!-- Delete List -->
                     <form
                         action="{{ url_for('delete_list', list_id=todo['id']) }}"
                         method="POST"
@@ -413,84 +381,59 @@
 
             </div>
 
-
             <hr>
 
-
-            <!-- Tasks heading -->
             <h3>My Tasks</h3>
-
-
-            <!-- Display tasks inside this list -->
+Boys Add your task below
             {% for task in todo["tasks"] %}
 
                 <div class="task">
-
-                    <!-- Complete or uncomplete task -->
                     <form
                         action="{{ url_for('toggle_task', task_id=task['id']) }}"
                         method="POST"
                     >
-
                         <label>
-
                             <input
                                 type="checkbox"
                                 onchange="this.form.submit()"
                                 {% if task["completed"] == 1 %}checked{% endif %}
                             >
-
                             <span class="{% if task['completed'] == 1 %}completed{% endif %}">
-
                                 {{ task["title"] }}
-
                             </span>
-
                         </label>
-
                         <span class="status">
-
                             {% if task["completed"] == 1 %}
                                 Done
                             {% else %}
                                 Pending
                             {% endif %}
-
                         </span>
 
                     </form>
 
 
-                    <!-- Task description -->
                     {% if task["description"] %}
-
                         <p class="description">
                             {{ task["description"] }}
                         </p>
-
                     {% endif %}
 
 
-                    <!-- Edit and Delete task -->
                     <div class="actions">
 
-                        <!-- Edit Task -->
                         <details>
-
                             <summary>Edit Task</summary>
-
                             <form
                                 action="{{ url_for('edit_task', task_id=task['id']) }}"
                                 method="POST"
                             >
-
                                 <input
                                     type="text"
                                     name="title"
                                     value="{{ task['title'] }}"
                                     required
                                 >
-
                                 <textarea
                                     name="description"
                                     rows="3"
@@ -500,83 +443,56 @@
                                 <button type="submit">
                                     Save Changes
                                 </button>
-
                             </form>
-
                         </details>
 
-
-                        <!-- Delete Task -->
                         <form
                             action="{{ url_for('delete_task', task_id=task['id']) }}"
                             method="POST"
                         >
-
                             <button class="delete" type="submit">
                                 Delete Task
                             </button>
-
                         </form>
-
                     </div>
-
                 </div>
-
             {% else %}
-
                 <p class="empty">
                     No tasks added yet. Start with your first task!
                 </p>
-
             {% endfor %}
-
 
             <!-- Add a new task -->
             <div class="add-section">
-
                 <h3>+ Add New Task</h3>
-
                 <form
                     action="{{ url_for('add_task', list_id=todo['id']) }}"
                     method="POST"
                 >
-
                     <input
                         type="text"
                         name="title"
                         placeholder="Enter task name"
                         required
                     >
-
                     <textarea
                         name="description"
                         rows="3"
                         placeholder="Describe your task..."
                     ></textarea>
-
                     <button type="submit">
                         Add Task
                     </button>
-
                 </form>
-
             </div>
-
         </div>
-
     {% else %}
-
         <div class="card">
-
             <p class="empty">
                 No Todo Lists yet. Create your first list to get started!
             </p>
-
         </div>
-
     {% endfor %}
-
 </div>
-
 </body>
 </html>
