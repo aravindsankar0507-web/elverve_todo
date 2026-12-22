@@ -134,7 +134,6 @@ def delete_list(list_id):
     return redirect(url_for("home"))
 
 
-
 @app.route("/lists/<int:list_id>/tasks", methods=["POST"])
 def add_task(list_id):
     title = request.form.get("title", "").strip()
@@ -156,7 +155,6 @@ def add_task(list_id):
     connection.commit()
     connection.close()
     return redirect(url_for("home"))
-
 
 
 @app.route("/tasks/<int:task_id>/toggle", methods=["POST"])

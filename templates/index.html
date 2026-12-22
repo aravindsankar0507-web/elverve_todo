@@ -93,39 +93,27 @@
 
 
     {% for todo in lists %}
-
         <div class="card">
-
             <div class="list-heading">
-
                 <h2>{{ todo["name"] }}</h2>
-
                 <div class="actions">
-
                     <span class="status">ACTIVE LIST</span>
-
                     <details>
-
                         <summary>Edit List</summary>
-
                         <form
                             action="{{ url_for('edit_list', list_id=todo['id']) }}"
                             method="POST"
                         >
-
                             <input
                                 type="text"
                                 name="name"
                                 value="{{ todo['name'] }}"
                                 required
                             >
-
                             <button type="submit">
                                 Save List
                             </button>
-
                         </form>
-
                     </details>
                     <form
                         action="{{ url_for('delete_list', list_id=todo['id']) }}"
@@ -136,15 +124,10 @@
                         <button class="delete" type="submit">
                             Delete List
                         </button>
-
                     </form>
-
                 </div>
-
             </div>
-
             <hr>
-
             <h3>My Tasks</h3>
 Boys Add your task below
             {% for task in todo["tasks"] %}
