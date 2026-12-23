@@ -3,7 +3,7 @@
 }
 body {
     font-family: Arial, sans-serif;
-    background: #dfc4fa;
+    background: hsl(270, 100%, 92%);
     color: #040500;
     margin: 0;
     padding: 30px 15px;
@@ -13,8 +13,8 @@ body {
     margin:auto;
 }
 .header {
-    background: rgb(243, 245, 248);
-    color: rgb(6, 0, 4);
+    background: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
     padding: 20px;
     border-radius: 15px;
     margin-bottom: 25px;
@@ -25,7 +25,7 @@ body {
     font-size: 32px;
 }
 .header p {
-    color: #ee3405;
+    color: #f90404;
 }
 .navigation {
     display: flex;
