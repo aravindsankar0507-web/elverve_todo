@@ -1,0 +1,36 @@
+ {
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #F5F3FF;
+    color: #09000f;
+    margin: 0;
+    padding: 30px 15px;
+}
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+.header {
+    background: white;
+    color: black;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border: 1px solid #f1eefa;
+}
+.header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+.header p {
+    color: #d207c1;
+}
+.navigation {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
