@@ -34,3 +34,23 @@ body {
     gap: 10px;
     margin-bottom: 20px;
 }
+.navigation a {
+    background: white;
+    color: rgb(149, 7, 237);
+    border: 1px solid black;
+    padding: 9px 18px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 14px;
+}
+.navigation a:hover {
+    background: white;
+    color: black;
+}
+.summary, .card, .create-box {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(145, 4, 227, 0.05);
+}
