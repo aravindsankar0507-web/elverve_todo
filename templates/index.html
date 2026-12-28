@@ -8,15 +8,11 @@
 
 <body>
 <div class="container">
-
     <div class="header">
-
         <div class="navigation">
 
             <a href="{{ url_for('home') }}">Home</a>
-
             <a href="{{ url_for('about') }}">About</a>
-
             <a href="{{ url_for('contact') }}">Contact</a>
 
         </div>
@@ -38,14 +34,9 @@
                 placeholder="Example: Personal, Work, Shopping"
                 required
             >
-
             <button type="submit">+ Create List</button>
-
         </form>
-
     </div>
-
-
     {% if total_tasks > 0 %}
 
         {% set percentage = completed_tasks / total_tasks * 100 %}
@@ -55,8 +46,6 @@
         {% set percentage = 0 %}
 
     {% endif %}
-
-
     <div class="summary">
 
         <h2>Overall Task Progress</h2>
