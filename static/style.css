@@ -3,7 +3,7 @@
 }
 body {
     font-family: Arial, sans-serif;
-    background: #dca2d3;
+    background: #f8f7f8;
     color: #25213B;
     margin: 0;
     padding: 30px 15px;
@@ -36,7 +36,7 @@ body {
 }
 .navigation a {
     background: white;
-    color: rgb(149, 7, 237);
+    color: rgb(182, 55, 246);
     border: 1px solid black;
     padding: 9px 18px;
     text-decoration: none;
@@ -52,24 +52,4 @@ body {
     padding: 22px;
     border-radius: 12px;
     margin: 20px 0;
-    box-shadow: 0 4px 15px rgba(145, 4, 227, 0.05);
-}
-.summary h2 {
-    color: black;
-}
-
-.green-text {
-    color: #16A34A;
-    font-weight: bold;
-}
-.progress {
-    background: #E5E7EB;
-    height: 11px;
-    border-radius: 20px;
-    overflow: hidden;
-}
-.progress-fill {
-    background: #16A34A;
-    height: 11px;
-    border-radius: 20px;
 }
