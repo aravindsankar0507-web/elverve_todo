@@ -438,7 +438,5 @@ def api_delete_item(item_id):
     return jsonify({"message": "Task deleted successfully"}), 200
 
 if __name__ == "__main__":
-
     initialize_database()
-
     app.run(debug=True, port=5002)
